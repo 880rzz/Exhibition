@@ -243,6 +243,7 @@ function rewriteFullHtml({ html, exhibition, localeId, mode, exhibitions, featur
     if (!out.includes('</main>')) throw new Error('Full HTML missing main close for press: ' + slug);
     out = out.replace('</main>', pressSection + '</main>');
   }
+  if (slug === featured.slug) out = out.replace('</main>', renderExhibitionDirectory(exhibitions, localeId) + '</main>');
   return out.replace(/^[ \t]+$/gm, '');
 }
 
@@ -315,7 +316,7 @@ function renderArchive(exhibition, localeId, exhibitions, featured) {
   const external = exhibition.external || {};
   const linkItems = [];
   if (external.vipachHistoryListing) {
-    linkItems.push(`<a href="${slugPaths('archive', localeId)}" rel="noopener">${t.historyLink}</a>`);
+    linkItems.push(`<a href="${featuredPaths(localeId)}#exhibitions" rel="noopener">${t.historyLink}</a>`);
   }
   if (external.vipachPage) {
     const page = external.vipachPage[localeId] || external.vipachPage.en || external.vipachPage.hu;
@@ -421,17 +422,9 @@ function outputPathFor(localeId, slug, mode) {
   return path.join(root, localeId, slug, 'index.html');
 }
 
-function renderArchiveIndex(exhibitions, featured, localeId) {
-  const t = copy[localeId], esc = escapeHtml;
-  const locale = localeMeta(localeId);
-  const canonical = absoluteUrl(slugPaths('archive', localeId));
-  const alt = [...site.locales, {id:'en', htmlLang:'x-default'}].map(l =>
-    `<link rel="alternate" hreflang="${l.htmlLang}" href="${absoluteUrl(slugPaths('archive', l.id))}">`).join('');
-  const intro = {
-    en: ['Explore the exhibitions, artists and stories in the VIPACH archive.', 'Exhibitions', 'Planned exhibitions', 'Back to the photography club', 'Latest exhibition'],
-    hu: ['Fedezd fel a VIPACH kiállításait, alkotóit és a tárlatok történetét.', 'Kiállítások', 'Tervezett kiállítások', 'Vissza a fotóklubhoz', 'Legutóbbi kiállítás'],
-    de: ['Entdecken Sie die Ausstellungen, Kunstschaffenden und Geschichten im VIPACH-Archiv.', 'Ausstellungen', 'Geplante Ausstellungen', 'Zurück zum Fotoclub', 'Neueste Ausstellung'],
-  }[localeId];
+function renderExhibitionDirectory(exhibitions, localeId) {
+  const esc = escapeHtml;
+  const intro = { en: ['Exhibitions', 'Planned exhibitions'], hu: ['Kiállítások', 'Tervezett kiállítások'], de: ['Ausstellungen', 'Geplante Ausstellungen'] }[localeId];
   const sorted = [...exhibitions].sort((a,b) =>
     String(exhibitionDate(b) || b.year || '').localeCompare(String(exhibitionDate(a) || a.year || ''))
     || a.slug.localeCompare(b.slug));
@@ -439,16 +432,15 @@ function renderArchiveIndex(exhibitions, featured, localeId) {
     const year = exhibitionDate(ex)?.slice(0,4) || ex.year;
     return `<li class="history-item"><span class="history-no">${esc(year)}</span><h3><a href="${slugPaths(ex.slug, localeId)}">${esc(titleFor(ex, localeId))}</a></h3></li>`;
   }).join('');
-  const home = slugPaths(featured.slug, localeId);
-  const club = 'https://vipach.at/' + localeId + '/';
-  const privacy = slugPaths('privacy', localeId);
-  const languages = site.locales.map(l =>
-    `<a href="${slugPaths('archive', l.id)}" lang="${l.htmlLang}"${l.id === localeId ? ' aria-current="page"' : ''}>${l.id.toUpperCase()}</a>`).join('');
+  return `<section class="history" id="exhibitions"><div class="history-inner"><h2 class="display-2">${esc(intro[0])}</h2><ul class="history-list" style="list-style:none;padding:0">${rows(false)}</ul></div></section><section class="history" id="planned"><div class="history-inner"><h2 class="display-2">${esc(intro[1])}</h2><ul class="history-list" style="list-style:none;padding:0">${rows(true)}</ul></div></section>`;
+}
+
+function renderArchiveForward(localeId) {
+  const home = absoluteUrl(featuredPaths(localeId));
+  const url = home + '#exhibitions';
+  const label = { en: 'Go to the exhibitions', hu: 'Tovább a kiállításokhoz', de: 'Zu den Ausstellungen' }[localeId];
   return `<!doctype html>
-<html lang="${locale.htmlLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t.archive)}</title><meta name="description" content="${esc(intro[0])}"><link rel="canonical" href="${canonical}">${alt}<link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/exhibition-harmonization.css?v=20261126-work-titles"></head>
-<body><a class="skip-link" href="#content">${esc(t.skip)}</a><header class="site-header"><a class="brand" href="${home}" aria-label="${esc(t.brand)}"><strong>VIPACH</strong><span> / ${esc(t.exhibition)}</span></a><div class="header-tools"><nav class="lang-nav" aria-label="${esc(t.language)}">${languages}</nav><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="${esc(t.openMenu)}"><span></span><span></span></button></div><nav class="site-menu" id="site-menu" aria-label="${esc(t.navigation)}"><a href="${canonical}" aria-current="page">${esc(t.archive)}</a>${archiveNavigationHtml(exhibitions, featured, localeId, 'archive', 'slug')}<a href="${club}">${esc(intro[3])}</a></nav></header>
-<main id="content" tabindex="-1"><section class="section"><div class="section-inner"><p class="kicker">VIPACH · Vienna Photo Art &amp; Creative Hub</p><h1 class="display-2">${esc(t.archive)}</h1><p class="lead">${esc(intro[0])}</p></div></section><section class="history" id="archive"><div class="history-inner"><h2 class="display-2">${esc(intro[1])}</h2><ul class="history-list" style="list-style:none;padding:0">${rows(false)}</ul></div></section><section class="history" id="planned"><div class="history-inner"><h2 class="display-2">${esc(intro[2])}</h2><ul class="history-list" style="list-style:none;padding:0">${rows(true)}</ul></div></section></main>
-<footer class="site-footer"><div class="wrap"><p><a href="${home}">${esc(intro[4])}</a> · <a href="${club}">${esc(intro[3])}</a> · <a href="${privacy}">${esc(t.privacy)}</a></p></div></footer><script src="/assets/site.js" defer></script></body></html>
+<html lang="${localeMeta(localeId).htmlLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${url}"><link rel="canonical" href="${home}"><title>${label}</title></head><body><main><p><a href="${url}">${label}</a></p></main></body></html>
 `;
 }
 
@@ -473,7 +465,6 @@ function buildSitemap(exhibitions, featured) {
   }
 
   pushTriple((localeId) => slugPaths('events', localeId));
-  pushTriple((localeId) => slugPaths('archive', localeId));
   if (featured && featured.slug !== 'spontan-2026') {
     pushTriple((localeId) => featuredPaths(localeId));
   }
@@ -493,11 +484,12 @@ function buildSitemap(exhibitions, featured) {
 
 function buildLlms(facts, featured) {
   const lines = [
-    '# VIPACH Exhibition Archive',
+    '# VIPACH Exhibition',
     '',
     '> Official directory of past VIPACH photography exhibitions in Vienna, Austria. Exhibitions are offered in Hungarian, English and Austrian German.',
     '',
-    '- [Archive index](' + baseUrl + '/archive/) · [Magyar](' + baseUrl + '/hu/archive/) · [Deutsch](' + baseUrl + '/de/archive/).',
+    '- [Exhibition homepage](' + baseUrl + '/) · [Magyar](' + baseUrl + '/hu/) · [Deutsch](' + baseUrl + '/de/).',
+    "- [Wikidata](https://www.wikidata.org/wiki/Q138416887) and [Hungarian Wikipedia](https://hu.wikipedia.org/wiki/VIPACH) identify the club. English is its main shared language; German and Hungarian are also used. The club has Vienna and Budapest teams. This site presents exhibitions; current joining information is on the [club site](https://vipach.at/en/events.html#join). Its historical and community framework are the [Vienna Hungarian School](https://www.wikidata.org/wiki/Q141274560) and [Central Federation](https://www.wikidata.org/wiki/Q141274866), respectively.",
     '- [Exhibition facts (JSON)](' + baseUrl + publicExhibitionsPath + '): source-linked exhibition dates, venue, catalogue counts and display status.',
     '- [VIPACH](https://vipach.at/): the community photography club in Vienna and Budapest; it grew from the Vienna Hungarian School photo club within the Central Federation.',
     '- This domain is the VIPACH cultural exhibition archive, not a separate organization or a commercial service.',
@@ -590,7 +582,7 @@ function main() {
   }
 
   for (const locale of site.locales) {
-    writeFile(outputPathFor(locale.id, 'archive', 'slug'), renderArchiveIndex(exhibitions, featured, locale.id));
+    writeFile(outputPathFor(locale.id, 'archive', 'slug'), renderArchiveForward(locale.id));
   }
   updateExhibitionPublicLinks(root,exhibitions);
 
