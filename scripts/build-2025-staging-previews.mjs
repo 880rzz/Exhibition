@@ -138,6 +138,12 @@ function legacyWorkName(w,lang){
  const local=predecessorCopy[lang],c=copy[lang],note=editorial.workDescriptionCrosswalk?.[w.id];
  return w.title?.[lang]||w.title?.hu||note?.verifiedSourceTitle||(candidate?local.number+' '+String(w.galleryEvidence.galleryPosition).padStart(2,'0'):c.untitled);
 }
+// Same localized card hierarchy as the SPONTÁN reference. Archive provenance stays below the work title.
+const profileCopy={
+ en:{exhibitors:'Exhibitors',other:'Another work',about:'About the work'},
+ hu:{exhibitors:'Kiállítók',other:'További mű',about:'A műről'},
+ de:{exhibitors:'Ausstellende',other:'Weiteres Werk',about:'Über das Werk'},
+};
 function workMarkup(w,lang,extra,show){
  const c=copy[lang], local=predecessorCopy[lang];
  const noted=editorial.workDescriptionCrosswalk?.[w.id];
@@ -151,11 +157,13 @@ function workMarkup(w,lang,extra,show){
  const creator=w.creatorStatus==='identified'?w.creator:c.unknown;
  const src=img(w.imageSourceUrl);
  const cap=esc(creator)+' · '+esc(title);
- return (extra?'<section class="exhibitor-additional-work" id="'+esc(w.id)+'">':'<div class="ex25-primary-work" id="'+esc(w.id)+'">')
-   +'<p class="kicker">'+esc(extra?c.works:c.artworks)+'</p>'
-   +'<h4 class="exhibitor-extra-title">'+esc(catalogue?.title||title)+'</h4>'
+ const id=esc(w.id), heading=esc(catalogue?.title||title);
+ return (extra
+   ?'<section class="exhibitor-additional-work" id="'+id+'" aria-labelledby="'+id+'-title"><p class="kicker">'+esc(profileCopy[lang].other)+'</p><h4 class="exhibitor-extra-title" id="'+id+'-title">'+heading+'</h4>'
+   :'<div class="exhibitor-primary-work" id="'+id+'"><p class="exhibitor-work-title">'+heading+'</p>')
    +(catalogue?'<p class="ex25-title-basis">'+esc(catalogue.provenanceLabel)+'</p>':'')
    +(catalogue?.originalTitle?'<p class="ex25-original-title">'+esc(catalogue.originalTitleLabel)+': <span lang="'+esc(catalogue.originalTitleLang)+'">'+esc(catalogue.originalTitle)+'</span></p>':'')
+   +(extra?'':'<h4>'+esc(profileCopy[lang].about)+'</h4>')
    +(noted?'<p class="ex25-description-provenance" data-description-basis="'+esc(noted.basis)+'">'+esc(attribution[noted.basis][lang])+'</p>':'')
    +(source?sourceMarkup(source,lang,show,'works',w.id):'<p class="ex25-unverified">'+esc(missingDescription[lang])+'</p>')
    +'<figure class="exhibitor-work-image"><img src="'+esc(src)+'" alt="'+cap+'" width="'+(w.sourceWidth||1600)+'" height="'+(w.sourceHeight||1600)+'" referrerpolicy="no-referrer" loading="lazy" decoding="async">'
@@ -168,7 +176,7 @@ function artistCard(p,works,i,lang,show,slug){
  const images=works.map((w,n)=>workMarkup(w,lang,n>0,slug)).join('');
  return '<article class="exhibitor-card" id="artist-'+esc(p.id)+'">'
    +'<figure class="exhibitor-portrait"><img src="'+esc(replacement?.url||img(p.portraitSourceUrl))+'" alt="'+esc(p.name)+'" width="'+esc(replacement?.width||p.portraitWidth||700)+'" height="'+esc(replacement?.height||p.portraitHeight||900)+'" referrerpolicy="no-referrer" loading="lazy" decoding="async"></figure>'
-   +'<div class="exhibitor-content"><p class="kicker">'+esc(c.artists)+' · '+String(i+1).padStart(2,'0')+'</p>'
+   +'<div class="exhibitor-content"><p class="kicker">'+esc(profileCopy[lang].exhibitors)+' · '+String(i+1).padStart(2,'0')+'</p>'
    +'<h3>'+esc(p.name)+'</h3>'+images
    +(bio?'<h4>'+esc(c.artist)+'</h4>'+sourceMarkup(bio,lang,slug,'artists',p.id):'')
    // Historic Wix profile paths no longer resolve. This card and the jump list are the profile destination.
@@ -230,7 +238,7 @@ function page(ex,lang){
  +'<title>'+esc(metadata.title)+(candidate?'':' — preview')+'</title>'
  +(candidate?'<link rel="canonical" href="'+canonical+'">'+alternate+'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':'')
  +(release?metadata.meta:'')
- +'<link rel="stylesheet" href="'+asset+'styles.css"><link rel="stylesheet" href="'+asset+'2025-exhibitions.css"><link rel="stylesheet" href="'+asset+'exhibition-harmonization.css?v=20261126-work-titles">'
+ +'<link rel="stylesheet" href="'+asset+'styles.css?v=20261128-profiles"><link rel="stylesheet" href="'+asset+'2025-exhibitions.css?v=20261128-profiles"><link rel="stylesheet" href="'+asset+'exhibition-harmonization.css?v=20261126-work-titles">'
  +'</head><body class="ex25-body"'+(candidate?' data-exhibition-slug="'+ex.slug+'" data-route-mode="slug"':'')+'><a class="skip-link" href="#content">'+esc(c.skip)+'</a>'
  +'<header class="site-header"><a class="brand" href="'+(candidate?(lang==='en'?'/?lang=en':'/'+lang+'/'):'https://vipach.at/')+'" aria-label="VIPACH '+esc(archiveBrand[lang])+'"><img class="brand-logo" src="https://static.wixstatic.com/media/b0aee1_3ddaf3156e154fc0bda2ffe5cb999a5c~mv2.png" width="30" height="30" alt="" referrerpolicy="no-referrer"><span><strong>VIPACH</strong> / '+esc({en:'Exhibition',hu:'Kiállítás',de:'Ausstellung'}[lang])+'</span></a>'
  +'<div class="header-tools"><nav class="lang-nav" aria-label="'+esc(archiveLanguage[lang])+'">'+languageLinks+'</nav>'

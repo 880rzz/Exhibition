@@ -67,14 +67,21 @@ for (const show of exhibitions) {
     const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
     for(const w of show.works) {
       const c=catalogueTitle(show.slug,w,lang),node=graph.find(x=>x['@id']?.endsWith('/#'+w.id));
-      const section=html.split('id="'+w.id+'"')[1];
-      assert.match(section,/^><p class="kicker">[^<]*<\/p><h4 class="exhibitor-extra-title">/);
-      assert.ok(section.startsWith('><p class="kicker">')&&section.slice(0,470).includes(
-        '<h4 class="exhibitor-extra-title">'+escape(c.title)+'</h4><p class="ex25-title-basis">'+escape(c.provenanceLabel)+'</p>'),w.id+'/'+lang);
+      const start=html.indexOf('id="'+w.id+'"');
+      assert.ok(start>=0,w.id+'/'+lang);
+      const section=html.slice(start,start+650);
+      const id=escape(w.id);
+      const title=escape(c.title), basis=escape(c.provenanceLabel);
+      const primary='<p class="exhibitor-work-title">'+title+'</p>';
+      const secondary='<h4 class="exhibitor-extra-title" id="'+id+'-title">'+title+'</h4>';
+      const suffix='<p class="ex25-title-basis">'+basis+'</p>';
+      assert.ok(section.startsWith('id="'+w.id+'">'+primary+suffix)
+        || (section.startsWith('id="'+w.id+'" aria-labelledby="'+id+'-title"><p class="kicker">')
+        && section.includes(secondary+suffix)),w.id+'/'+lang);
       assert.equal(node.name,c.title,w.id);
       assert.equal(node.disambiguatingDescription,c.provenanceLabel,w.id);
       assert.equal(node.alternateName,c.originalTitle,w.id);
-      if(c.originalTitle) assert.ok(section.slice(0,520).includes(escape(c.originalTitleLabel)+': <span lang="'+c.originalTitleLang+'">'+escape(c.originalTitle)+'</span>'),w.id);
+      if(c.originalTitle) assert.ok(section.slice(0,620).includes(escape(c.originalTitleLabel)+': <span lang="'+c.originalTitleLang+'">'+escape(c.originalTitle)+'</span>'),w.id);
       assert.ok(!unique.has(c.title),w.id+'/'+lang);
       unique.add(c.title);
     }

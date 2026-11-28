@@ -64,3 +64,23 @@ for (const [prefix,title] of Object.entries(localeTitles)) {
   }
 }
 console.log('Exhibition overview, locale jumps, media radius, text wrapping, and sticky masthead spacing verified.');
+
+// The reviewed 2025 catalogues use the featured SPONTÁN article vocabulary.
+// Figure, credits and historical titles are verified separately by the rights and title gates.
+for (const prefix of ['', 'de/', 'hu/']) {
+  const reference=read(prefix+'spontan-2026/index.html');
+  const label=reference.match(/<p class="kicker">([^<]+) · 02<\/p>/)[1];
+  for (const [slug,cardCount] of [['eletem-kepe',15],['as-i-like-it-austria',19]]) {
+    const html=read(prefix+slug+'/index.html');
+    const cards=[...html.matchAll(/<article class="exhibitor-card"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
+    assert.equal(cards.length,cardCount,slug+' '+prefix);
+    for(const card of cards){
+      assert.match(card,/<figure class="exhibitor-portrait">/);
+      assert.ok(card.includes('<div class="exhibitor-content"><p class="kicker">'+label+' · '));
+      assert.match(card,/<h3>[^<]+<\/h3><div class="exhibitor-primary-work" id="[^"]+"><p class="exhibitor-work-title">/);
+      assert.match(card,/<h4>[^<]+<\/h4>[\s\S]*?<figure class="exhibitor-work-image">/);
+      assert.doesNotMatch(card,/class="ex25-primary-work"/);
+    }
+  }
+}
+console.log('SPONTÁN profile hierarchy verified across all published 2025 artists and locales.');
