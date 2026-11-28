@@ -1,8 +1,9 @@
-# VIPACH Exhibition Archive
+# VIPACH Exhibition
 
 > Official directory of past VIPACH photography exhibitions in Vienna, Austria. Exhibitions are offered in Hungarian, English and Austrian German.
 
-- [Archive index](https://exhibition.vipach.at/archive/) · [Magyar](https://exhibition.vipach.at/hu/archive/) · [Deutsch](https://exhibition.vipach.at/de/archive/).
+- [Exhibition homepage](https://exhibition.vipach.at/) · [Magyar](https://exhibition.vipach.at/hu/) · [Deutsch](https://exhibition.vipach.at/de/).
+- [Wikidata](https://www.wikidata.org/wiki/Q138416887) and [Hungarian Wikipedia](https://hu.wikipedia.org/wiki/VIPACH) identify the club. English is its main shared language; German and Hungarian are also used. The club has Vienna and Budapest teams. This site presents exhibitions; current joining information is on the [club site](https://vipach.at/en/events.html#join). Its historical and community framework are the [Vienna Hungarian School](https://www.wikidata.org/wiki/Q141274560) and [Central Federation](https://www.wikidata.org/wiki/Q141274866), respectively.
 - [Exhibition facts (JSON)](https://exhibition.vipach.at/data/public/exhibitions.json): source-linked exhibition dates, venue, catalogue counts and display status.
 - [VIPACH](https://vipach.at/): the community photography club in Vienna and Budapest; it grew from the Vienna Hungarian School photo club within the Central Federation.
 - This domain is the VIPACH cultural exhibition archive, not a separate organization or a commercial service.

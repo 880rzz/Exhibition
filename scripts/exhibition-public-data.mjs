@@ -91,6 +91,8 @@ export function publicExhibitionFacts(exhibitions, scope) {
       role: 'Community photography exhibition archive',
       website: base+'/',
       communityClub: 'https://vipach.at/',
+      publisherWikidata: 'https://www.wikidata.org/wiki/Q138416887',
+      publisherWikipedia: 'https://hu.wikipedia.org/wiki/VIPACH',
       professionalPhotography: 'https://www.banhalmiphotography.com/',
       commercialDigitalAdvertising: 'https://business.vipach.at/',
       note: 'VIPACH for Business is a separate commercial service of Banhalmi Norbert e.U.; not part of the community club or archive.',

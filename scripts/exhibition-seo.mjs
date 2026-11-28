@@ -57,7 +57,7 @@ export function exhibitionMeta(slug, lang, canonical) {
 
 function organisation() {
   return { '@type': 'Organization', '@id': orgId, name: 'VIPACH — Vienna Photo Art & Creative Hub', url: 'https://vipach.at/',
-    sameAs: ['https://www.wikidata.org/wiki/Q138416887'],
+    sameAs: ['https://www.wikidata.org/wiki/Q138416887', 'https://hu.wikipedia.org/wiki/VIPACH'],
     subjectOf: { '@type': 'WebPage', '@id': federationProfile, url: federationProfile, about: id(orgId) } };
 }
 function siteGraph() {
@@ -106,6 +106,8 @@ export function rewriteSpontanSeo(html, lang, canonical, exhibition) {
     .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i, (_all, json) => {
       const graph = JSON.parse(json);
       const event = assert(graph['@graph'].find(n => n['@type'] === 'ExhibitionEvent'), 'No SPONTÁN event');
+      const org = assert(graph['@graph'].find(n => n['@id'] === orgId), 'No SPONTÁN organizer');
+      org.sameAs = uniq([...organisation().sameAs, ...(org.sameAs || [])]);
       const page = assert(graph['@graph'].find(n => n['@type'] === 'WebPage'), 'No SPONTÁN page node');
       const venue = assert(graph['@graph'].find(n => n['@type'] === 'Place' && n['@id'] === venueId),'No SPONTÁN venue');
       venue.url = venueHome;
