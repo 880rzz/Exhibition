@@ -336,7 +336,21 @@ main#content .exhibitor-content h4:not(.exhibitor-extra-title) {
 }
 main#content .exhibitor-card + .exhibitor-card { margin-block-start: clamp(2.5rem,6vw,5.5rem); }
 main#content .exhibitor-work-image + h4 { margin-block-start: clamp(1.5rem,3vw,2.35rem); }
-main#content .ex25-primary-work { border-block-start: 1px solid var(--line); padding-block-start: 1rem; }
+/* Archived work and biography still use the shared SPONTÁN profile rhythm. */
+main#content .exhibitor-content .exhibitor-work-title { margin-block: 0 .9rem; line-height: 1.65; }
+main#content .exhibitor-content :is(.ex25-source-text,.ex25-translated-text) p {
+  margin-block: 0 .9rem;
+  font-size: inherit;
+  line-height: 1.65;
+  letter-spacing: inherit;
+}
+main#content .exhibitor-content :is(.ex25-title-basis,.ex25-original-title) {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  margin-block: 0 .45rem;
+}
+main#content .exhibitor-content .exhibitor-additional-work .ex25-title-basis { margin-block-start: .3rem; }
 main#content .ex25-original-title span { font-weight: 600; }
 main#content .ex-press-item {
   padding-block: 1.15rem .3rem;
