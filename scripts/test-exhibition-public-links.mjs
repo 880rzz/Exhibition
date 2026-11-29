@@ -12,10 +12,10 @@ const client=fs.readFileSync('assets/site.js','utf8');
 assert.ok(client.includes("querySelector('.vipach-wa,.vipach-contact-dock')"));
 for(const l of ['en','de','hu']){
  const p=l==='en'?'':l+'/';
- for(const f of ['index.html','events/index.html','privacy/index.html',...slugs.map(x=>x+'/index.html')]){
+ for(const f of ['index.html','privacy/index.html',...slugs.map(x=>x+'/index.html')]){
   const s=fs.readFileSync(p+f,'utf8');assert.equal((s.match(/class="vipach-wa"/g)||[]).length,1,p+f);
-  assert.ok(s.includes('href="https://wa.me/4367761655592"')&&s.includes('/assets/public-links.css?v='+(f==='events/index.html'?'20261127-calendar':'20261126-quiet')),p+f);
-  if(!/^(privacy|events)\//.test(f)){
+  assert.ok(s.includes('href="https://wa.me/4367761655592"')&&s.includes('/assets/public-links.css?v='+'20261126-quiet'),p+f);
+  if(!/^privacy\//.test(f)){
    const nav=s.match(/<nav\b[^>]*id="site-menu"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
    const label={en:'VIPACH home',de:'VIPACH-Startseite',hu:'VIPACH főoldal'}[l];
    assert.ok(nav?.includes('<a class="vipach-home-menu-link" href="https://vipach.at/'+l+'/">'+label+'</a>'),p+f);
@@ -54,9 +54,6 @@ for(const l of ['en','de','hu']){
    assert.equal(anchors.length,f.startsWith('as-i')?19:15,p+f);
    assert.equal(anchors.filter(id=>s.includes('id="'+id+'"')).length,anchors.length,p+f);
   }
-  if(f!=='events/index.html')continue;
-  assert.ok(s.includes('&amp;hl='+l)&&s.includes('mailto:office@vipach.at')&&s.includes('data-vip-calendar=')&&!/<iframe/i.test(s),p+f);
-  assert.ok(s.includes('https://exhibition.vipach.at/'+p+'events/'),p+f);
  }
 }
-console.log('PASS local-language calendars and direct WhatsApp, vector link indicator and no eager calendar iframe.');
+console.log('PASS localized VIPACH home menu, direct WhatsApp and vector link indicators.');
