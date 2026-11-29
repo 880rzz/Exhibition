@@ -15,7 +15,13 @@ for(const l of ['en','de','hu']){
  for(const f of ['index.html','events/index.html','privacy/index.html',...slugs.map(x=>x+'/index.html')]){
   const s=fs.readFileSync(p+f,'utf8');assert.equal((s.match(/class="vipach-wa"/g)||[]).length,1,p+f);
   assert.ok(s.includes('href="https://wa.me/4367761655592"')&&s.includes('/assets/public-links.css?v='+(f==='events/index.html'?'20261127-calendar':'20261126-quiet')),p+f);
-  if(!/^(privacy|events)\//.test(f))assert.ok(s.includes('class="calendar-menu-link" href="/'+p+'events/"'),p+f);
+  if(!/^(privacy|events)\//.test(f)){
+   const nav=s.match(/<nav\b[^>]*id="site-menu"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+   const label={en:'VIPACH home',de:'VIPACH-Startseite',hu:'VIPACH főoldal'}[l];
+   assert.ok(nav?.includes('<a class="vipach-home-menu-link" href="https://vipach.at/'+l+'/">'+label+'</a>'),p+f);
+   assert.equal((nav.match(/vipach-home-menu-link/g)||[]).length,1,p+f);
+   assert.doesNotMatch(nav,/calendar-menu-link|href="\/(?:hu\/|de\/)?events\/"/,p+f);
+  }
   const wa=s.match(/<a class="vipach-wa"[^>]*aria-label="([^"]+)"[^>]*>([\s\S]+?)<\/a>/);
   assert.ok(wa && wa[1].includes('WhatsApp') && !wa[1].includes('+43'),p+f);
   assert.match(wa[2],/^<svg [^>]*aria-hidden="true"[^>]*><path [^>]*><\/path><\/svg>$/,p+f);
