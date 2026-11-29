@@ -1,16 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const c={
- en:['Message Norbert on WhatsApp','Back to the exhibitions'],
- de:['Norbert per WhatsApp schreiben','Zurück zu den Ausstellungen'],
- hu:['Írj Norbertnek WhatsAppon','Vissza a kiállításokhoz']
+ en:'Message Norbert on WhatsApp',
+ de:'Norbert per WhatsApp schreiben',
+ hu:'Írj Norbertnek WhatsAppon'
 };
 const isOwn=u=>/^https?:\/\/exhibition\.vipach\.at(?:[/?#]|$)/i.test(u);
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const prefix=l=>l==='en'?'':'/'+l;
-const lang=l=>l==='de'?'de-AT':l;
-const route=l=>prefix(l)+'/events/';
-const home=l=>prefix(l)+'/'+(l==='en'?'?lang=en':'');
 const clubHome={
  en:['https://vipach.at/en/','VIPACH home'],
  de:['https://vipach.at/de/','VIPACH-Startseite'],
@@ -29,20 +26,7 @@ function decorate(s,locale,text,styles=linkStyles){
  s=s.replace('</body>','<a class="vipach-wa" href="https://wa.me/4367761655592" rel="noopener noreferrer" aria-label="'+esc(text)+'">'+waIcon+'</a></body>');
  return s;
 }
-function calendarPage(config,l){
- const t=config.localized[l],url=config.url+'&hl='+l,base='https://exhibition.vipach.at',canon=base+route(l),title=t.title+' | VIPACH';
- const alts=['en','de','hu'].map(k=>'<link rel="alternate" hreflang="'+lang(k)+'" href="'+base+route(k)+'">').join('')+'<link rel="alternate" hreflang="x-default" href="'+base+route('en')+'">';
- const nav=['en','de','hu'].map(k=>'<a href="'+route(k)+'" hreflang="'+lang(k)+'" lang="'+lang(k)+'"'+(k===l?' aria-current="page"':'')+'>'+k.toUpperCase()+'</a>').join(' · ');
- const privacyHref=prefix(l)+'/privacy/#notice-calendar';
- return '<!doctype html><html lang="'+lang(l)+'"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(t.lead)+'"><link rel="canonical" href="'+canon+'">'+alts+'<link rel="stylesheet" href="/assets/styles.css"><script defer src="/assets/calendar.js?v=20261127-calendar"></script></head><body class="calendar-page"><main class="calendar-wrap"><header><p>VIPACH</p><nav aria-label="'+({en:'Language',de:'Sprache',hu:'Nyelv'}[l])+'">'+nav+'</nav><h1>'+esc(t.title)+'</h1><p>'+esc(t.lead)+'</p></header>'+
- '<section class="vip-calendar-shell" data-vip-calendar="'+esc(url)+'" data-title="'+esc(t.frame)+'" data-show="'+esc(t.show)+'" data-hide="'+esc(t.hide)+'">\n'+
- '<p id="vip-calendar-disclosure">'+esc(t.privacy)+' <a href="'+privacyHref+'">'+esc(t.privacyLink)+'</a></p>\n'+
- '<div class="vip-calendar-actions"><button type="button" data-calendar-toggle aria-expanded="false" aria-describedby="vip-calendar-disclosure" aria-controls="vip-calendar-panel" hidden>'+esc(t.show)+'</button><a class="vip-calendar-alternative" href="mailto:'+esc(config.email)+'">'+esc(t.email)+'</a></div>\n'+
- '<div id="vip-calendar-panel" hidden></div>\n'+
- '<p>'+esc(t.note)+'</p></section><footer class="site-footer"><a href="'+home(l)+'">'+esc(c[l][1])+'</a></footer></main></body></html>\n';
-}
 export function updateExhibitionPublicLinks(root,exhibitions){
- const config=JSON.parse(fs.readFileSync(path.join(root,'data/staging/events-calendar.json'),'utf8'));
  for(const l of ['en','de','hu']){
   const folder=path.join(root,prefix(l)),[clubHref,clubLabel]=clubHome[l];
   const files=['index.html','privacy/index.html',...exhibitions.map(x=>x.slug+'/index.html')];
@@ -54,8 +38,7 @@ export function updateExhibitionPublicLinks(root,exhibitions){
      a+b.replace(/<a class="(?:calendar-menu-link|vipach-home-menu-link)"[^>]*>[\s\S]*?<\/a>/g,'')+
      '<a class="vipach-home-menu-link" href="'+clubHref+'">'+esc(clubLabel)+'</a>'+z);
    }
-   const output=decorate(s,l,c[l][0]);if(output!==s||output!==fs.readFileSync(p,'utf8'))fs.writeFileSync(p,output);
+   const output=decorate(s,l,c[l]);if(output!==s||output!==fs.readFileSync(p,'utf8'))fs.writeFileSync(p,output);
   }
-  const out=path.join(folder,'events','index.html');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,decorate(calendarPage(config,l),l,c[l][0],'/assets/public-links.css?v=20261127-calendar'));
  }
 }

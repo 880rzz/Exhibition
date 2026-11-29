@@ -435,12 +435,13 @@ function renderExhibitionDirectory(exhibitions, localeId) {
   return `<section class="history" id="exhibitions"><div class="history-inner"><h2 class="display-2">${esc(intro[0])}</h2><ul class="history-list" style="list-style:none;padding:0">${rows(false)}</ul></div></section><section class="history" id="planned"><div class="history-inner"><h2 class="display-2">${esc(intro[1])}</h2><ul class="history-list" style="list-style:none;padding:0">${rows(true)}</ul></div></section>`;
 }
 
-function renderArchiveForward(localeId) {
+function renderLegacyForward(localeId, { archive = false } = {}) {
   const home = absoluteUrl(featuredPaths(localeId));
-  const url = home + '#exhibitions';
+  const url = home + (archive ? '#exhibitions' : '');
+  const robots = archive ? '' : '<meta name="robots" content="noindex,follow">';
   const label = { en: 'Go to the exhibitions', hu: 'Tovább a kiállításokhoz', de: 'Zu den Ausstellungen' }[localeId];
   return `<!doctype html>
-<html lang="${localeMeta(localeId).htmlLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${url}"><link rel="canonical" href="${home}"><title>${label}</title></head><body><main><p><a href="${url}">${label}</a></p></main></body></html>
+<html lang="${localeMeta(localeId).htmlLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${robots}<meta http-equiv="refresh" content="0;url=${url}"><link rel="canonical" href="${home}"><title>${label}</title></head><body><main><p><a href="${url}">${label}</a></p></main></body></html>
 `;
 }
 
@@ -464,7 +465,6 @@ function buildSitemap(exhibitions, featured) {
     }
   }
 
-  pushTriple((localeId) => slugPaths('events', localeId));
   if (featured && featured.slug !== 'spontan-2026') {
     pushTriple((localeId) => featuredPaths(localeId));
   }
@@ -582,7 +582,8 @@ function main() {
   }
 
   for (const locale of site.locales) {
-    writeFile(outputPathFor(locale.id, 'archive', 'slug'), renderArchiveForward(locale.id));
+    writeFile(outputPathFor(locale.id, 'archive', 'slug'), renderLegacyForward(locale.id, { archive: true }));
+    writeFile(outputPathFor(locale.id, 'events', 'slug'), renderLegacyForward(locale.id));
   }
   updateExhibitionPublicLinks(root,exhibitions);
 

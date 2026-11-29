@@ -10,16 +10,16 @@ for (const lang of ['en', 'de', 'hu']) {
   const prefix = lang === 'en' ? '' : lang+'/';
   const page = read(prefix+'events/index.html');
   const policy = read(prefix+'privacy/index.html');
-  assert.match(page, /data-calendar-toggle aria-expanded="false" aria-describedby="vip-calendar-disclosure" aria-controls="vip-calendar-panel" hidden/);
-  assert.match(page, /<div id="vip-calendar-panel" hidden><\/div>/);
-  assert.match(page, /class="vip-calendar-alternative" href="mailto:office@vipach.at"/);
-  assert.ok(page.includes('href="/'+prefix+'privacy/#notice-calendar"'));
-  assert.ok(page.includes(cfg.localized[lang].show) && page.includes(cfg.localized[lang].hide));
-  assert.doesNotMatch(page, /<iframe\b|(?:href|src)="https?:\/\/[^"/\s]*(?:google|gstatic)[^"/\s]*\b|<link\b[^>]*rel="(?:preconnect|dns-prefetch|prefetch)"/i);
+  const root = 'https://exhibition.vipach.at/'+prefix;
+  assert.ok(page.includes('<link rel="canonical" href="'+root+'">'));
+  assert.ok(page.includes('content="0;url='+root+'"') && page.includes('href="'+root+'"'));
+  assert.match(page, /<meta name="robots" content="noindex,follow">/);
+  assert.doesNotMatch(page, /<iframe\b|<script\b|data-vip-calendar|site-menu|vipach-wa|google/);
+  assert.ok(!read('sitemap.xml').includes(root+'events/'));
   const calendarNotice = policy.match(/<section aria-labelledby="notice-calendar">[\s\S]*?<\/section>/)?.[0];
-  assert.ok(calendarNotice?.includes('href="/'+prefix+'events/"'));
-  assert.ok(calendarNotice.includes('https://policies.google.com/privacy?hl='+lang));
-  assert.ok(calendarNotice.includes('https://policies.google.com/technologies/cookies?hl='+lang));
+  const clubEvents = 'https://vipach.at/'+(lang==='hu'?'':lang+'/')+'events.html';
+  assert.ok(calendarNotice?.includes('href="'+clubEvents+'"'));
+  assert.doesNotMatch(calendarNotice, /policies\.google|href="\/(?:hu\/|de\/)?events\//);
   for (const slug of ['', 'spontan-2026/']) {
     const archive = read(prefix+slug+'index.html');
     assert.ok(archive.indexOf('id="spontan"') < archive.indexOf('id="exhibitors"'));
@@ -90,4 +90,4 @@ for (const unsafe of ['https://calendar.google.com:81/calendar/embed', 'https://
   assert.equal(denied.frames.length, 0, unsafe);
 }
 assert.doesNotMatch(client, /document\.cookie|localStorage|sessionStorage/);
-console.log('PASS 3L calendar disclosure, inert default, explicit activation and one-click reset, fallback, and artwork-first order.');
+console.log('PASS three non-indexed calendar forwarders, truthful privacy copy, and artwork-first order.');
