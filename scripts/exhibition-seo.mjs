@@ -3,7 +3,9 @@ const base = 'https://exhibition.vipach.at';
 const orgId = 'https://www.vipach.at/#organization';
 const webSiteId = base + '/#website';
 const venueId = base + '/#venue';
-const federationProfile = 'https://okoszisztema.kozpontiszovetseg.at/intezmenyek/vipach/';
+import { readFileSync } from 'node:fs';
+const { organization } = JSON.parse(readFileSync(new URL('../data/site.json', import.meta.url), 'utf8'));
+const federationProfile = organization.subjectOf; // Historical third-party profile, not the current operator.
 export const gallerySources = Object.freeze(Object.fromEntries(Object.entries(venueSources).map(([slug,e])=>[slug,e.url])));
 export const spontanVenueSource = gallerySources['spontan-2026'];
 export const publicExhibitionsPath = '/data/public/exhibitions.json';
@@ -56,7 +58,7 @@ export function exhibitionMeta(slug, lang, canonical) {
 }
 
 function organisation() {
-  return { '@type': 'Organization', '@id': orgId, name: 'VIPACH — Vienna Photo Art & Creative Hub', url: 'https://vipach.at/',
+  return { '@type': 'Organization', '@id': orgId, name: organization.name, url: 'https://vipach.at/', email: organization.contactEmail,
     sameAs: ['https://www.wikidata.org/wiki/Q138416887', 'https://hu.wikipedia.org/wiki/VIPACH'],
     subjectOf: { '@type': 'WebPage', '@id': federationProfile, url: federationProfile, about: id(orgId) } };
 }
@@ -107,6 +109,7 @@ export function rewriteSpontanSeo(html, lang, canonical, exhibition) {
       const graph = JSON.parse(json);
       const event = assert(graph['@graph'].find(n => n['@type'] === 'ExhibitionEvent'), 'No SPONTÁN event');
       const org = assert(graph['@graph'].find(n => n['@id'] === orgId), 'No SPONTÁN organizer');
+      org.email = organization.contactEmail;
       org.sameAs = uniq([...organisation().sameAs, ...(org.sameAs || [])]);
       const page = assert(graph['@graph'].find(n => n['@type'] === 'WebPage'), 'No SPONTÁN page node');
       const venue = assert(graph['@graph'].find(n => n['@type'] === 'Place' && n['@id'] === venueId),'No SPONTÁN venue');

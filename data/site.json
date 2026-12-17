@@ -29,13 +29,22 @@
       "https://www.wikidata.org/wiki/Q138416887"
     ],
     "subjectOf": "https://okoszisztema.kozpontiszovetseg.at/intezmenyek/vipach/",
-    "contactEmail": "office@vipach.at",
-    "phone": "+43 677 616 55592",
-    "zvr": "079797621"
+    "contactEmail": "vipach@ukkv.at",
+    "phone": "+43 677 616 55592"
   },
   "notes": [
     "Root paths `/`, `/hu/`, `/de/` remain the full featured-exhibition landing for live continuity. For SPONTÁN 2026 their canonical signals use the corresponding permanent slug paths; all existing anchors remain on the aliases.",
     "Every exhibition also gets permanent slug paths `/{slug}/`, `/hu/{slug}/`, `/de/{slug}/`.",
     "OM SYSTEM supports the three published 2025–2026 exhibitions. OM SYSTEM Shop is the destination of the supporter link, not a separate claim about the organiser."
-  ]
+  ],
+  "operator": {
+    "name": "Ungarischer Kunst und Kultur Verein • Wien (UKKV)",
+    "url": "https://www.ukkv.at/",
+    "status": "in-formation",
+    "localizedStatus": {
+      "en": "in formation",
+      "hu": "alakulás alatt",
+      "de": "in Gründung"
+    }
+  }
 }

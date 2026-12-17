@@ -61,7 +61,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'Intersection
   dock.innerHTML='<div class="vipach-contact-panel" id="vipach-contact-panel" hidden role="dialog" aria-modal="false" aria-labelledby="vipach-contact-title">'+
     '<div class="vipach-contact-head"><strong id="vipach-contact-title">'+copy.contact+'</strong><button class="vipach-contact-close" type="button" aria-label="'+copy.close+'">×</button></div>'+
     '<div class="vipach-contact-list">'+
-      '<a class="vipach-contact-action" href="mailto:office@vipach.at"><strong>'+copy.email+'</strong><span>office@vipach.at</span></a>'+
+      '<a class="vipach-contact-action" href="mailto:vipach@ukkv.at"><strong>'+copy.email+'</strong><span>vipach@ukkv.at</span></a>'+
       '<a class="vipach-contact-action" href="https://wa.me/4367761655592?text='+encodeURIComponent(copy.wa)+'" target="_blank" rel="noopener noreferrer"><strong>'+copy.whatsapp+'</strong><span>+43 677 616 55592</span></a>'+
       '<a class="vipach-contact-action" href="https://www.google.com/maps/search/?api=1&query=Mahlerstra%C3%9Fe%2011%2C%201010%20Wien" target="_blank" rel="noopener noreferrer"><strong>'+copy.map+'</strong><span>'+copy.mapHint+'</span></a>'+
     '</div></div><button class="vipach-contact-trigger" type="button" aria-expanded="false" aria-controls="vipach-contact-panel">'+copy.contact+'</button>';
