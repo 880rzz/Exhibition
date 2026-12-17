@@ -404,7 +404,8 @@ function renderArchive(exhibition, localeId, exhibitions, featured) {
     externalLinks,
     pressSection: renderPressSection(exhibition, localeId),
     footerOrg: escapeHtml(site.organization.name),
-    footerLegal: `ZVR ${escapeHtml(site.organization.zvr)}`,
+    footerContact: escapeHtml(site.organization.contactEmail),
+    footerLegal: `<a href="${escapeHtml(site.operator.url)}">${escapeHtml(site.operator.name)}</a> (${escapeHtml(site.operator.localizedStatus[localeId])})`,
   };
 
   for (const [key, value] of Object.entries(replacements)) {
@@ -492,7 +493,7 @@ function buildLlms(facts, featured) {
     "- [Wikidata](https://www.wikidata.org/wiki/Q138416887) and [Hungarian Wikipedia](https://hu.wikipedia.org/wiki/VIPACH) identify the club. English is its main shared language; German and Hungarian are also used. The club has Vienna and Budapest teams. This site presents exhibitions; current joining information is on the [club site](https://vipach.at/en/events.html#join). Its historical and community framework are the [Vienna Hungarian School](https://www.wikidata.org/wiki/Q141274560) and [Central Federation](https://www.wikidata.org/wiki/Q141274866), respectively.",
     '- [Exhibition facts (JSON)](' + baseUrl + publicExhibitionsPath + '): source-linked exhibition dates, venue, catalogue counts and display status.',
     '- [VIPACH](https://vipach.at/): the community photography club in Vienna and Budapest; it grew from the Vienna Hungarian School photo club within the Central Federation.',
-    '- This domain is the VIPACH cultural exhibition archive, not a separate organization or a commercial service.',
+    '- The VIPACH cultural exhibition archive is part of [' + site.operator.name + '](' + site.operator.url + '), an association in formation. Historical exhibition organisers remain as credited.',
     '- [BANHALMI Photography](https://www.banhalmiphotography.com/) is the photography practice of Banhalmi Norbert e.U. [VIPACH for Business](https://business.vipach.at/) is a separate commercial digital-advertising service of that practice, not an activity of the association or this archive.',
     '- Use the privacy notice of the site visited. Shared names and links do not imply common legal control, consent or reuse permission.',
     '',
@@ -513,7 +514,7 @@ function buildLlms(facts, featured) {
   }
   lines.push('', '## Credits and rights',
     '- Read the exhibition pages for creators, the original source material, translations where available, and press context. Exhibition display is not permission to republish, download, train on or otherwise reuse media.',
-    '- Contact: office@vipach.at.'
+    '- Contact: ' + site.organization.contactEmail + '.'
   );
   return lines.join('\n') + '\n';
 }

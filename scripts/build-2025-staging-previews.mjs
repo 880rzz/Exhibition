@@ -16,6 +16,7 @@ import { venueEvidenceMarkup } from './exhibition-venue-evidence.mjs';
 import { newestFeatured, menuExhibitions, exhibitionDate } from './exhibition-chronology.mjs';
 import { renderExhibitionNavigation } from './exhibition-navigation.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const {operator,organization}=JSON.parse(fs.readFileSync(path.join(ROOT,'data/site.json'),'utf8'));
 import { archive2025Release } from './exhibition-2025-release-scope.mjs';
 import { archiveCoverFor } from './exhibition-2025-cover-assets.mjs';
 import { exhibitionMeta, archiveGraph } from './exhibition-seo.mjs';
@@ -281,13 +282,13 @@ function page(ex,lang){
  +'<div class="visit-line"><dt>'+esc(c.venue)+'</dt><dd>'+esc(venue)+'</dd></div>'
  +'<div class="visit-line"><dt>'+esc(c.opening)+'</dt><dd>'+esc(opening)+'</dd></div>'
  +'</dl><div class="actions"><a class="button primary" href="'+esc(candidate?sourcePage:ex.sourceUrl)+'"'+(release?'':' rel="noopener noreferrer" target="_blank"')+'>'+esc(release?{en:'Venue and event record',de:'Veranstaltungsort und Originaleintrag',hu:'A kiállítás helyszíni forrása'}[lang]:candidate?local.source:c.source)+'</a>'
- +'<a class="button" href="mailto:office@vipach.at">office@vipach.at</a></div></div></div></section>'
+ +'<a class="button" href="mailto:'+esc(organization.contactEmail)+'">'+esc(organization.contactEmail)+'</a></div></div></div></section>'
  +'<section class="section image-rights" id="image-rights" aria-labelledby="image-rights-title"><div class="section-inner">'
  +'<h2 id="image-rights-title">'+esc(c.rights)+'</h2>'+(release?'<p>'+esc(releaseRights[lang])+'</p>':'<p>'+esc(t.pending)+'</p><p>'+esc(c.review)+'</p>')+'</div></section>'
  +(release?venueEvidenceMarkup(ex.slug,lang):'')
  +pressMarkup(ex,lang)
  +'</main><footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">VIPACH</div><div class="eyebrow">Vienna Photo Art &amp; Creative Hub</div></div>'
- +'<div class="footer-meta">'+esc(pageTitle)+' · 2025 · <a href="mailto:office@vipach.at">office@vipach.at</a> · '
+ +'<div class="footer-meta">'+esc(pageTitle)+' · 2025 · <a href="mailto:'+esc(organization.contactEmail)+'">'+esc(organization.contactEmail)+'</a> · <a href="'+esc(operator.url)+'">'+esc(operator.name)+'</a> ('+esc(operator.localizedStatus[lang])+') · '
  +'<a href="'+(lang==='en'?'/privacy/':'/'+lang+'/privacy/')+'">'+esc({en:'Legal notice and privacy',hu:'Impresszum és adatvédelem',de:'Impressum und Datenschutz'}[lang])+'</a></div></div></footer>'
  +'<script src="'+asset+'site.js" defer></script></body></html>\n';
 }
