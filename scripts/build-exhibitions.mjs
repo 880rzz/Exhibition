@@ -495,7 +495,7 @@ function buildLlms(facts, featured) {
     '- [VIPACH](https://vipach.at/): the community photography club in Vienna and Budapest; it grew from the Vienna Hungarian School photo club within the Central Federation.',
     '- The VIPACH cultural exhibition archive is part of [' + site.operator.name + '](' + site.operator.url + '), an association in formation. Historical exhibition organisers remain as credited.',
     '- [BANHALMI Photography](https://www.banhalmiphotography.com/) is the photography practice of Banhalmi Norbert e.U. [VIPACH for Business](https://business.vipach.at/) is a separate commercial digital-advertising service of that practice, not an activity of the association or this archive.',
-    '- Use the privacy notice of the site visited. Shared names and links do not imply common legal control, consent or reuse permission.',
+    '- Read the archive’s privacy and editorial notice: [English](https://exhibition.vipach.at/privacy/) · [Deutsch](https://exhibition.vipach.at/de/privacy/) · [Magyar](https://exhibition.vipach.at/hu/privacy/). Shared names and links do not imply common legal control, consent or reuse permission.',
     '',
     '## Published exhibitions',
   ];
