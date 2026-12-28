@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { safeEditorial } from './exhibition-safe-editorial.mjs';
 
 const read = name => JSON.parse(fs.readFileSync(new URL('../data/staging/'+name, import.meta.url), 'utf8'));
 const titles = read('2025-catalogue-titles.json').shows;
@@ -13,6 +14,8 @@ export function catalogueTitle(slug, work, lang) {
   const row = titles[slug]?.[work.id], copy = label[lang];
   if (!copy || !row || row.galleryImageFileId !== work.galleryEvidence?.imageFileId || !row.titles[lang]?.trim())
     throw new Error('Missing image-bound editorial title: '+slug+'/'+work.id+'/'+lang);
+  const recovered=safeEditorial(slug,'works',work.id)?.sourceTitle;
+  if(recovered)return {title:recovered.titles[lang],provenanceLabel:lang===recovered.lang?copy.original:{hu:'A forrásban szereplő cím szerkesztői fordítása',en:'Editorial translation of the source title',de:'Redaktionelle Übersetzung des Quellentitels'}[lang],originalTitle:recovered.title,originalTitleLang:recovered.lang,originalTitleLabel:copy.original};
   return {
     title: row.titles[lang],
     provenanceLabel: row.basis==='visible-gallery-photo' ? copy.image : copy.description,

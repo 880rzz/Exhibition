@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { archive2025Release } from './exhibition-2025-release-scope.mjs';
 import { archiveCoverFor } from './exhibition-2025-cover-assets.mjs';
+import { safeEditorialRows } from './exhibition-safe-editorial.mjs';
 const release=archive2025Release();
 assert.ok(release,'archive release evidence missing');
 const candidateMode=process.argv.includes('--candidate');
@@ -58,13 +59,20 @@ for (const lang of ['en','hu','de']){
   assert.ok(!html.slice(workStart,html.indexOf('</figure>',workStart)).includes('A kép ára'));
   assert.ok(html.includes('Mahlerstraße 11, 1010 Wien'));
   assert.ok(html.includes(ex.slug==='eletem-kepe'?' · 16:00':' · 16:00–19:00'));
-  assert.equal(count(html,'class="ex25-unverified"'),missing);
+  const safe=safeEditorialRows[ex.slug],safeRows=Object.values(safe).flatMap(Object.values);
+  assert.equal(safeRows.length,ex.slug==='eletem-kepe'?3:7);
+  assert.equal(count(html,'class="ex25-unverified"'),0);
+  assert.equal(count(html,'class="prose ex25-editorial-excerpt"'),safeRows.length);
+  for(const row of safeRows){
+    assert.ok(html.includes('data-editorial-source="'+escape(row.sourceRecordId||row.sourceMediaFileId)+'" data-editorial-basis="'+row.basis+'"'),url+' exact source provenance');
+    for(const paragraph of row.summary[lang].split('\n\n').filter(p=>!p.startsWith('**')))assert.ok(html.includes(escape(paragraph)),url+' omitted safe source summary');
+  }
   const records=Object.values(translations[ex.slug]).flatMap(group=>Object.values(group));
   const reviewed=records.filter(row=>row.status==='reviewed');
   const withheld=records.filter(row=>row.status==='withheld');
   assert.equal(records.length,ex.artistProfiles.length+20-missing);
   assert.equal(withheld.length,ex.slug==='eletem-kepe'?2:7);
-  assert.equal(count(html,'class="ex25-editorial-withheld"'),withheld.length);
+  assert.equal(count(html,'class="ex25-editorial-withheld"'),0); // all nine raw holds remain intact; only independently validated safe summaries displayed
   assert.equal(count(html,'class="prose ex25-source-text" lang="hu"'),lang==='hu'?reviewed.length:0);
   assert.equal(count(html,'class="ex25-original-link"'),lang==='hu'?0:reviewed.length);
   for(const [,anchor] of html.matchAll(/class="ex25-original-link" hreflang="hu" href="([^"]+)"/g)){
@@ -76,7 +84,7 @@ for (const lang of ['en','hu','de']){
   for(const row of withheld)assert.deepEqual(Object.keys(row).sort(),['sourceSha256','status']);
   for(const row of reviewed){
    assert.ok(row.en.trim()&&row.de.trim()&&/^[a-f0-9]{64}$/.test(row.sourceSha256));
-   if(lang!=='hu')assert.ok(html.includes(escape(row[lang].trim().split('\n')[0])),url+' missing reviewed text');
+   if(lang!=='hu'){const first=escape(row[lang].trim().split('\n')[0]);assert.ok(html.replace(/<[^>]+>/g,'').includes(first),url+' missing reviewed text');}
   }
   const priorText=JSON.parse(fs.readFileSync('data/staging/2025-cms-editorial-source.json','utf8')).records;
   for(const row of priorText){
@@ -118,4 +126,4 @@ for (const lang of ['en','hu','de']){
   assert.equal(count(html,'data-map-load'),0,url+' no automatically loaded map');
  }
 }
-console.log('PASS 12 localized routes, exact permanent menu and predecessor direction, 74 scoped media uses, 34 profile displays, 64 approved paired translations, 9 withheld texts, one absent note and 18 archive press displays.');
+console.log('PASS 12 localized routes, exact permanent menu and predecessor direction, 74 scoped media uses, 34 profile displays, 64 approved paired translations, 9 original privacy holds preserved, 10 safe summaries and 18 archive press displays.');

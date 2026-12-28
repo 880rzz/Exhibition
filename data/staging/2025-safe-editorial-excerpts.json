@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "policy": "Only artwork-focused and creative-practice editorial summaries; original withheld source records and archive media attestation remain unchanged. No historical fundraising/price, personal identification or private routine copied. External portfolio matching independently verified on the same exposure. No new image rights or rehosting.",
+  "exhibitions": {
+    "eletem-kepe": {
+      "works": {
+        "eletemkepe-c90ec4d760c2": {
+          "artist": "Speier Vikó",
+          "artistProfileId": "speier-viko",
+          "galleryImageFileId": "b0aee1_66c46500982746aa8bb5be9ab5287de5~mv2.jpg",
+          "sourceUrl": "https://www.vipach.at/artist/speierviko",
+          "summary": {
+            "hu": "**Műleírás és kontextus**\n\nA budapesti koncerten készült felvétel Speier Vikó Ludovico Einaudi zenéjéhez fűződő, hosszú éveken át érlelődő kapcsolatának vizuális lenyomata. A zene és a fény találkozása egyszerre bensőséges és monumentális; az erőt, vigaszt, nyugalmat és felemelkedést idézi meg, amelyet az alkotó Einaudi műveiben talál.\n\n**Technika és filozófia**\n\nA színpadi fények vibráló térként ölelik körül a zongoristát. A kontrasztok és az ellenfény az atmoszférikus zene vizuális megfelelőjévé alakítják a koncertpillanatot. A kép OM SYSTEM OM-1 Mark II fényképezőgéppel és M.Zuiko Digital 40–150 mm f/2.8 PRO objektívvel, kézből készült.\n\n**Kompozíció és hangulat**\n\nA központi alakot körülvevő fény és homály elszigeteli a külső világtól, mintha csak a zene maradna. A drámai, mégis meditatív hangulat, a nosztalgia és a remény együttesen teszik a koncertfotót vizuális tisztelgéssé a zeneszerző előtt.",
+            "en": "**Work description and context**\n\nMade at a Budapest concert, the photograph reflects Speier Vikó’s longstanding connection to Ludovico Einaudi’s music. The meeting of music and light is at once intimate and monumental, evoking the strength, consolation, calm and uplift the artist finds in Einaudi’s compositions.\n\n**Technique and philosophy**\n\nStage lighting envelops the pianist in a vibrant space. Contrasts and backlighting turn the concert moment into a visual counterpart to the atmospheric music. The photograph was taken handheld with an OM SYSTEM OM-1 Mark II camera and an M.Zuiko Digital 40–150 mm f/2.8 PRO lens.\n\n**Composition and mood**\n\nLight and haze isolate the central figure from the outside world, as though only the music remained. The dramatic yet meditative mood, nostalgia and hope make the photograph a visual tribute to the composer.",
+            "de": "**Werkbeschreibung und Kontext**\n\nDie Aufnahme entstand bei einem Konzert in Budapest und spiegelt Speier Vikós über viele Jahre gewachsene Verbindung zur Musik Ludovico Einaudis wider. Das Zusammentreffen von Musik und Licht wirkt zugleich intim und monumental. Es erinnert an Kraft, Trost, Ruhe und Erhebung, die die Künstlerin in Einaudis Kompositionen findet.\n\n**Technik und Philosophie**\n\nDas Bühnenlicht umhüllt den Pianisten mit einem lebendigen Lichtraum. Kontraste und Gegenlicht verwandeln den Konzertmoment in ein visuelles Gegenstück zur atmosphärischen Musik. Die Aufnahme entstand freihändig mit einer OM SYSTEM OM-1 Mark II und einem M.Zuiko Digital 40–150 mm f/2.8 PRO.\n\n**Komposition und Stimmung**\n\nLicht und Unschärfe lösen die zentrale Figur von der Außenwelt, als bliebe nur die Musik. Die dramatische und zugleich meditative Stimmung, Nostalgie und Hoffnung machen die Konzertfotografie zu einer visuellen Hommage an den Komponisten."
+          },
+          "basis": "reviewed-artwork-only-summary",
+          "sourceRecordId": "dffd1e1a-1410-4722-9652-8f001932c614",
+          "sourceField": "firstArtworkDescription",
+          "sourceSha256": "47b305ed8bfe4492ae3a170e3b18aeae3e46245de9f185dc6301b3801477d42c",
+          "sourceTitle": {
+            "title": "Ludovico Einaudi fényárban",
+            "lang": "hu",
+            "titles": {
+              "hu": "Ludovico Einaudi fényárban",
+              "en": "Ludovico Einaudi Bathed in Light",
+              "de": "Ludovico Einaudi im Lichtermeer"
+            }
+          }
+        },
+        "eletemkepe-ac4f36f8a01d": {
+          "artist": "Norbert Bánhalmi",
+          "artistProfileId": "norbert-banhalmi",
+          "galleryImageFileId": "b0aee1_b0b852d43bbd4ddf894777104ff9c902~mv2.jpg",
+          "sourceUrl": "https://www.norbertbanhalmi.com/mybest",
+          "summary": {
+            "hu": "**Kontextus**\n\nA 2015 őszén, a New York-i Brooklyn Bridge Parkban készült fénykép Bánhalmi Norbert művészi pályájának meghatározó pillanatát idézi fel. A kis alak a távoli várossal és a víz felett átívelő híddal szemben áll: a távolság és az elérhetőnek látott cél közötti feszültség egyszerre megható, fájdalmas és reményteli.\n\n**A kép jelentése**\n\nAz alkotó ebben a jelenetben saját útjára ismert. A híd az álmok és a célok felé vezető lehetőség metaforája; a fotó annak a felismerésnek a képi megfogalmazása, hogy a saját utat és művészi meggyőződést kell követni. Ezért nevezi életének meghatározó felvételének.",
+            "en": "**Context**\n\nMade in Brooklyn Bridge Park in New York in autumn 2015, the photograph recalls a pivotal moment in Norbert Bánhalmi’s artistic journey. A small figure faces the distant city and a bridge crossing the water: the tension between distance and an attainable goal is moving, painful and hopeful at the same time.\n\n**Meaning of the image**\n\nThe artist recognised his own journey in this scene. The bridge becomes a metaphor for reaching dreams and goals; the photograph expresses his realisation that he must follow his own path and artistic conviction. This is why he describes it as a defining image of his life.",
+            "de": "**Kontext**\n\nDie im Herbst 2015 im Brooklyn Bridge Park in New York entstandene Fotografie erinnert an einen entscheidenden Moment in Norbert Bánhalmis künstlerischem Weg. Eine kleine Figur steht der fernen Stadt und der Brücke über das Wasser gegenüber. Die Spannung zwischen Entfernung und einem erreichbar erscheinenden Ziel ist zugleich berührend, schmerzhaft und hoffnungsvoll.\n\n**Bedeutung des Bildes**\n\nDer Künstler erkannte in dieser Szene seinen eigenen Weg wieder. Die Brücke wird zur Metapher für den Weg zu Träumen und Zielen; die Fotografie drückt seine Erkenntnis aus, dem eigenen Weg und der eigenen künstlerischen Überzeugung zu folgen. Deshalb bezeichnet er sie als ein prägendes Bild seines Lebens."
+          },
+          "basis": "matching-artist-portfolio-summary",
+          "sourceMediaFileId": "b0aee1_f37b9018b6e64f02907d8cb9877dfc34~mv2.jpg",
+          "galleryMediaSha256": "0e6bca64d7400c8d885c02d58b89baf351171246d9d89e72188e372c58d330e5",
+          "sourceMediaSha256": "8e90bbd0268cbd40d84ffa233f844f72af94c3ade51847e648eb59eac7354531",
+          "evidence": "Original VIPACH gallery links to the artist’s /mybest portfolio. Archived indexed first-party page identifies the 2015 New York work; visually verified same exposure in gallery and portfolio (same figure/pose/shore/bridge/skyline, different presentation frame), original CDN IDs and full-media SHA recorded. Direct historical portfolio URL later redirects to a missing page; retained as source metadata only.",
+          "sourceTitlePage": "https://www.norbertbanhalmi.com/mybest",
+          "sourceTitle": {
+            "title": "Far away but still close to the goal",
+            "lang": "en",
+            "titles": {
+              "hu": "Távol, mégis közel a célhoz",
+              "en": "Far away but still close to the goal",
+              "de": "Fern und doch nah am Ziel"
+            }
+          }
+        }
+      },
+      "artists": {
+        "norbert-banhalmi": {
+          "artist": "Norbert Bánhalmi",
+          "sourceRecordId": "d19aff1f-5a3c-43a1-9130-d48c34cddd16",
+          "sourceField": "biography",
+          "sourceSha256": "d92bc14ba2dab1001bbabd3cb23437e77ba895fc0bf1daef64844606f97c758d",
+          "sourceUrl": "https://www.vipach.at/artist/norbertbanhalmi",
+          "basis": "reviewed-creative-practice-summary",
+          "summary": {
+            "hu": "Bánhalmi Norbert, művésznevén BANHALMI, fotóművész és alkalmazott fotográfus. Művészi törekvése a szemlélő és a modell érzései közötti kapcsolat megteremtése. A fotóiban a hiteles jelenlétet, az emberi érzéseket és a pillanatba zárt történeteket keresi.",
+            "en": "Norbert Bánhalmi, working under the artistic name BANHALMI, is a photographic artist and professional photographer. His artistic aim is to connect the emotions of viewer and subject. In his photographs he seeks authentic presence, human feelings and stories contained within a moment.",
+            "de": "Norbert Bánhalmi, mit Künstlernamen BANHALMI, ist Fotokünstler und Berufsfotograf. Sein künstlerisches Anliegen ist die Verbindung zwischen den Empfindungen der Betrachtenden und der porträtierten Menschen. In seinen Bildern sucht er nach authentischer Präsenz, menschlichen Gefühlen und Geschichten, die in einem Augenblick eingeschlossen sind."
+          }
+        }
+      }
+    },
+    "as-i-like-it-austria": {
+      "works": {
+        "asilikeit-8e955fa88e16": {
+          "artist": "Denise Trajkovska",
+          "artistProfileId": "denise-trajkovska",
+          "galleryImageFileId": "b0aee1_62e9deaf34154e71a8eb9bc11143fd79~mv2.jpg",
+          "sourceUrl": "https://www.bmifotoklub.at/artist/denisetrajkovska",
+          "summary": {
+            "hu": "**Műleírás és kontextus**\n\nA bécsi Maria-Theresien-Platzon, a Természettudományi Múzeum előtt megörökített spontán játék a késő nyár melegségét és múlandóságát idézi fel. Az óriási szappanbuborékok könnyedsége a történelmi tér állandóságával találkozik.\n\n**Technika és filozófia**\n\nA fekete-fehér megjelenítés a formára, fényre, árnyékra és mozgásra irányítja a figyelmet. Az alacsony nézőpont kiemeli a buborékok szinte monumentális méretét; a törékeny, pillanatnyi buborékok és az időtálló kőhomlokzat a múlandóság és az állandóság kettősségét teszik láthatóvá.\n\n**Kompozíció és hangulat**\n\nAz épület szigorú geometriájával szemben a kép középső és bal oldali részét játékos mozgás tölti meg. A jelenet könnyed, nosztalgikus és örömteli: a lelassulás és a gondtalan pillanat élményét őrzi.",
+            "en": "**Work description and context**\n\nA spontaneous moment of play in Vienna’s Maria-Theresien-Platz, in front of the Natural History Museum, evokes the warmth and transience of late summer. The lightness of giant soap bubbles meets the permanence of the historic square.\n\n**Technique and philosophy**\n\nBlack-and-white presentation directs attention to form, light, shadow and movement. A low viewpoint emphasises the bubbles’ almost monumental size; the fragile, fleeting bubbles and enduring stone façade make the contrast between transience and permanence visible.\n\n**Composition and mood**\n\nPlayful movement fills the middle and left of the photograph, contrasted with the building’s strict geometry. The scene is light, nostalgic and joyful, preserving the experience of slowing down and a carefree moment.",
+            "de": "**Werkbeschreibung und Kontext**\n\nEin spontaner Spielmoment am Wiener Maria-Theresien-Platz vor dem Naturhistorischen Museum erinnert an die Wärme und Vergänglichkeit des Spätsommers. Die Leichtigkeit riesiger Seifenblasen trifft auf die Beständigkeit des historischen Platzes.\n\n**Technik und Philosophie**\n\nDie Schwarzweißdarstellung lenkt den Blick auf Form, Licht, Schatten und Bewegung. Eine tiefe Perspektive betont die beinahe monumentale Größe der Seifenblasen. Die zerbrechlichen, flüchtigen Blasen und die beständige Steinfassade machen den Gegensatz von Vergänglichkeit und Dauer sichtbar.\n\n**Komposition und Stimmung**\n\nSpielerische Bewegung erfüllt die Bildmitte und die linke Seite, im Kontrast zur strengen Geometrie des Gebäudes. Die Szene wirkt leicht, nostalgisch und fröhlich. Sie bewahrt das Erlebnis des Innehaltens und eines unbeschwerten Augenblicks."
+          },
+          "basis": "reviewed-artwork-only-summary",
+          "sourceRecordId": "04cd99c4-1704-4ee6-a350-097e5c4b2dbb",
+          "sourceField": "firstArtworkDescription",
+          "sourceSha256": "7954ebeaf1682539e13f509084367d574a33a524c2f0992730f167ad9aadfe96",
+          "sourceTitle": {
+            "title": "Spätsommer in Wien",
+            "lang": "de",
+            "titles": {
+              "hu": "Későnyár Bécsben",
+              "en": "Late Summer in Vienna",
+              "de": "Spätsommer in Wien"
+            }
+          }
+        },
+        "asilikeit-844abe713397": {
+          "artist": "Adamski",
+          "artistProfileId": "adamski",
+          "galleryImageFileId": "b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08~mv2.jpg",
+          "sourceUrl": "https://www.bmifotoklub.at/artist/adamski",
+          "summary": {
+            "hu": "**Műleírás és kontextus**\n\nA napfelkeltekor, a felhők felett készült kép a repülés élményét és a szabad utazás lehetőségét vizsgálja. A határtalan horizont a szabadság mellett arra is emlékeztet, hogy ez a lehetőség nem mindenki számára ugyanolyan természetes.\n\n**Technika és filozófia**\n\nA hajnali kék és a napkelte narancsos fénye találkozik a sötét felhőtenger felett. A kondenzcsíkok az emberi mozgás nyomai, az Esthajnalcsillag apró fénypontja pedig a remény és a távoli célok motívuma.\n\n**Kompozíció és hangulat**\n\nA vízszintes sávok a nehéz felhőréteget és a könnyed, színes égboltot állítják szembe. A kép emelkedett és kissé melankolikus: az utazás öröme a szabadság és a felelősség kérdésével kapcsolódik össze.",
+            "en": "**Work description and context**\n\nThe photograph, taken above the clouds at sunrise, examines the experience of flying and the freedom to travel. Alongside freedom, the boundless horizon reminds us that not everyone enjoys the same opportunity.\n\n**Technique and philosophy**\n\nThe blue of dawn and orange sunrise meet above a dark sea of clouds. Contrails are traces of human movement; the bright point of the morning star is a motif of hope and distant goals.\n\n**Composition and mood**\n\nHorizontal bands contrast the heavy cloud layer with the light, colourful sky. The image is uplifting yet slightly melancholic, connecting the joy of travel with questions of freedom and responsibility.",
+            "de": "**Werkbeschreibung und Kontext**\n\nDie bei Sonnenaufgang über den Wolken entstandene Aufnahme betrachtet das Erlebnis des Fliegens und die Freiheit zu reisen. Der grenzenlose Horizont steht für Freiheit und erinnert zugleich daran, dass nicht alle Menschen dieselben Möglichkeiten haben.\n\n**Technik und Philosophie**\n\nDas Blau der Morgendämmerung und das Orange des Sonnenaufgangs treffen über einem dunklen Wolkenmeer aufeinander. Kondensstreifen zeichnen Spuren menschlicher Bewegung, der helle Punkt des Morgensterns steht für Hoffnung und ferne Ziele.\n\n**Komposition und Stimmung**\n\nHorizontale Bildstreifen setzen die schwere Wolkenschicht vom leichten, farbigen Himmel ab. Das Bild wirkt erhoben und zugleich leicht melancholisch: Es verbindet die Freude am Reisen mit Fragen nach Freiheit und Verantwortung."
+          },
+          "basis": "reviewed-artwork-only-summary",
+          "sourceRecordId": "42d9cca4-1831-4a5d-b3e1-822f5b224605",
+          "sourceField": "firstArtworkDescription",
+          "sourceSha256": "7397686a6662bb24c285bbbc0f9dabc9f8048a3685a20476cc10e1851536f8bd"
+        },
+        "asilikeit-c90dce593fd2": {
+          "artist": "Jowan Trajkovski",
+          "artistProfileId": "jowan-trajkovski",
+          "galleryImageFileId": "b0aee1_b3d53d44dca24d05a2d03e64293c7d30~mv2.jpg",
+          "sourceUrl": "https://www.bmifotoklub.at/artist/jowantrajkovski",
+          "summary": {
+            "hu": "**Műleírás és kontextus**\n\nA Setagaya Parkban készült cseresznyevirág-fotót a japán kultúra, a manga és a virágzás ünnepe (hanami) iránti érdeklődés ihlette. A bécsi kertben megjelenő tavaszi virágzás egy távoli kultúra hangulatát hozza közel.\n\n**Technika és filozófia**\n\nAz extrém közeli nézőpont, a világos ellenfény és a sekély mélységélesség a szirmok finom textúrájára és törékenységére irányítja a figyelmet. A cseresznyevirág a mulandó szépség jelképe; a mű a múló pillanat észrevételére és megőrzésére hív.\n\n**Kompozíció és hangulat**\n\nAz ívelt virágfüzérek, a világító központ és az elmosódó háttér álomszerű, könnyed tavaszi hangulatot hoznak létre. A pasztell rózsaszín és a meleg fény az alkotás örömét, a felfedezés csodáját közvetíti.",
+            "en": "**Work description and context**\n\nThe cherry blossom photograph, made in Setagaya Park, was inspired by an interest in Japanese culture, manga and the blossom festival (hanami). The spring flowering in a Viennese garden brings the atmosphere of a distant culture closer.\n\n**Technique and philosophy**\n\nAn extreme close-up, bright backlight and shallow depth of field direct attention to the petals’ fine texture and fragility. Cherry blossom symbolises fleeting beauty; the work invites us to notice and preserve the passing moment.\n\n**Composition and mood**\n\nCurving clusters of blossoms, a luminous centre and a blurred background create a dreamlike, airy spring mood. Pastel pink and warm light convey the joy of creating and the wonder of discovery.",
+            "de": "**Werkbeschreibung und Kontext**\n\nDie Kirschblütenaufnahme aus dem Setagaya Park ist vom Interesse an japanischer Kultur, Manga und dem Blütenfest (Hanami) inspiriert. Die Frühlingsblüte in einem Wiener Garten bringt die Atmosphäre einer fernen Kultur näher.\n\n**Technik und Philosophie**\n\nEine extreme Nahaufnahme, helles Gegenlicht und geringe Schärfentiefe lenken den Blick auf die feine Struktur und Zerbrechlichkeit der Blütenblätter. Die Kirschblüte steht für vergängliche Schönheit; das Werk lädt dazu ein, den flüchtigen Augenblick wahrzunehmen und zu bewahren.\n\n**Komposition und Stimmung**\n\nGeschwungene Blütenzweige, eine leuchtende Mitte und ein unscharfer Hintergrund schaffen eine traumhafte, leichte Frühlingsstimmung. Pastellrosa und warmes Licht vermitteln die Freude am Gestalten und die Faszination des Entdeckens."
+          },
+          "basis": "reviewed-artwork-only-summary",
+          "sourceRecordId": "6e727e27-0fc8-41ec-920a-a848cd8fb19d",
+          "sourceField": "firstArtworkDescription",
+          "sourceSha256": "c320f58fff5ff961a8c1038dddbda453148a2c8154cfcce7a0c5acfc37b48c6a"
+        },
+        "asilikeit-474a405f62e0": {
+          "artist": "Tóth Manó",
+          "artistProfileId": "toth-mano",
+          "galleryImageFileId": "b0aee1_cddbc9bb66db45db9bac607823523667~mv2.jpg",
+          "sourceUrl": "https://www.bmifotoklub.at/artist/manototh",
+          "summary": {
+            "hu": "**Kontextus**\n\nA Kaisermühlenbrücke, a Duna felett átívelő gyaloghíd a bécsi élet egyik szimbóluma. A háttérben a Messe Wien és a Prater tornyai a horizont mögött elterülő várost idézik meg.\n\n**A kép jelentése**\n\nA híd az ellentétek, a világosság és sötétség, nappal és éjszaka, benső és külső világ közötti kapcsolatot jelképezi. Az alkotó művészi hitvallása szerint a művészet hidakat teremt emberek, az ember és a természet, valamint önmagunk és a rajtunk túlmutató világ között. A kép a felfedezésre és a kapcsolódásra hív.",
+            "en": "**Context**\n\nThe Kaisermühlenbrücke, a pedestrian bridge over the Danube, is a symbol of life in Vienna. In the background, the towers of Messe Wien and the Prater evoke the city beyond the horizon.\n\n**Meaning of the image**\n\nThe bridge symbolises connections between opposites: light and dark, day and night, inner and outer worlds. In the artist’s creative philosophy, art builds bridges between people, between humans and nature, and between ourselves and the world beyond us. The photograph invites exploration and connection.",
+            "de": "**Kontext**\n\nDie Kaisermühlenbrücke, eine Fußgängerbrücke über die Donau, ist ein Symbol des Wiener Lebens. Im Hintergrund verweisen die Türme der Messe Wien und des Praters auf die Stadt jenseits des Horizonts.\n\n**Bedeutung des Bildes**\n\nDie Brücke versinnbildlicht die Verbindung zwischen Gegensätzen: Licht und Dunkelheit, Tag und Nacht, Innen- und Außenwelt. Nach der künstlerischen Haltung des Fotografen baut Kunst Brücken zwischen Menschen, zwischen Mensch und Natur sowie zwischen uns selbst und der Welt, die über uns hinausreicht. Das Bild lädt zum Entdecken und zur Verbundenheit ein."
+          },
+          "basis": "reviewed-artwork-only-summary",
+          "sourceRecordId": "b4115f24-7a26-4bc2-b987-66d23672335a",
+          "sourceField": "firstArtworkDescription",
+          "sourceSha256": "c62293ec8939054e6df249996d797f8067c9b8e802e86fb1b6eb2662c800128e",
+          "sourceTitle": {
+            "title": "Híd Bécs világába",
+            "lang": "hu",
+            "titles": {
+              "hu": "Híd Bécs világába",
+              "en": "A Bridge into Vienna’s World",
+              "de": "Eine Brücke in die Welt Wiens"
+            }
+          }
+        }
+      },
+      "artists": {
+        "norbert-banhalmi": {
+          "artist": "Norbert Bánhalmi",
+          "sourceRecordId": "d19aff1f-5a3c-43a1-9130-d48c34cddd16",
+          "sourceField": "biography",
+          "sourceSha256": "d92bc14ba2dab1001bbabd3cb23437e77ba895fc0bf1daef64844606f97c758d",
+          "sourceUrl": "https://www.vipach.at/artist/norbertbanhalmi",
+          "basis": "reviewed-creative-practice-summary",
+          "summary": {
+            "hu": "Bánhalmi Norbert, művésznevén BANHALMI, fotóművész és alkalmazott fotográfus. Művészi törekvése a szemlélő és a modell érzései közötti kapcsolat megteremtése. A fotóiban a hiteles jelenlétet, az emberi érzéseket és a pillanatba zárt történeteket keresi.",
+            "en": "Norbert Bánhalmi, working under the artistic name BANHALMI, is a photographic artist and professional photographer. His artistic aim is to connect the emotions of viewer and subject. In his photographs he seeks authentic presence, human feelings and stories contained within a moment.",
+            "de": "Norbert Bánhalmi, mit Künstlernamen BANHALMI, ist Fotokünstler und Berufsfotograf. Sein künstlerisches Anliegen ist die Verbindung zwischen den Empfindungen der Betrachtenden und der porträtierten Menschen. In seinen Bildern sucht er nach authentischer Präsenz, menschlichen Gefühlen und Geschichten, die in einem Augenblick eingeschlossen sind."
+          }
+        },
+        "adamski": {
+          "artist": "Adamski",
+          "sourceRecordId": "42d9cca4-1831-4a5d-b3e1-822f5b224605",
+          "sourceField": "biography",
+          "sourceSha256": "f4cdcb40eec058468c9f8ffb1a862ed77daf120b311795dbd783963345def460",
+          "sourceUrl": "https://www.vipach.at/artist/adamski",
+          "basis": "reviewed-creative-practice-summary",
+          "summary": {
+            "hu": "Adamski alkotói érdeklődésének középpontjában a fotózás és a videózás áll: a városi élet ritmusát és energiáját keresi a képeiben. A futballt és a vizuális művészetet egyaránt közös, nemzetközi nyelvként látja. A felfedezés öröme és a világ iránti kíváncsiság fontos inspirációs forrás számára.",
+            "en": "Photography and filmmaking are central to Adamski’s creative interests: the work seeks the rhythm and energy of city life. Football and visual art are both seen as shared international languages. The joy of discovery and curiosity about the world are important sources of inspiration.",
+            "de": "Fotografie und Filmemachen stehen im Mittelpunkt von Adamskis gestalterischem Interesse. Die Arbeiten suchen den Rhythmus und die Energie des Stadtlebens. Fußball und bildende Kunst werden als gemeinsame internationale Sprachen verstanden. Entdeckerfreude und Neugier auf die Welt sind wichtige Inspirationsquellen."
+          }
+        },
+        "jowan-trajkovski": {
+          "artist": "Jowan Trajkovski",
+          "sourceRecordId": "6e727e27-0fc8-41ec-920a-a848cd8fb19d",
+          "sourceField": "biography",
+          "sourceSha256": "6a432dcd9f2021bb3eb3ace0abe6db9bfd7d5f889c9374826dba0c49f98aaf2a",
+          "sourceUrl": "https://www.vipach.at/artist/jowantrajkovski",
+          "basis": "reviewed-creative-practice-summary",
+          "summary": {
+            "hu": "Jowan Trajkovski fotózásához a fantázia, a manga és a japán kultúra vizuális világa ad inspirációt. A virágzó cseresznyefák finom szépségét és törékenységét örökíti meg, miközben saját látásmódját és a fotográfia kifejező lehetőségeit fedezi fel.",
+            "en": "Imagination, manga and the visual world of Japanese culture inspire Jowan Trajkovski’s photography. The work captures the delicate beauty and fragility of blossoming cherry trees while exploring an individual way of seeing and photography’s expressive possibilities.",
+            "de": "Fantasie, Manga und die Bildwelt japanischer Kultur inspirieren Jowan Trajkovskis Fotografie. Die Arbeiten halten die zarte Schönheit und Zerbrechlichkeit blühender Kirschbäume fest und erkunden dabei den eigenen Blick und die Ausdrucksmöglichkeiten der Fotografie."
+          }
+        }
+      }
+    }
+  }
+}

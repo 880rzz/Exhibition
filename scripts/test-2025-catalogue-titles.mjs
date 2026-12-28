@@ -63,7 +63,7 @@ for (const show of exhibitions) {
   for (const [lang,prefix] of [['en',''],['de','de/'],['hu','hu/']]) {
     const html=read(prefix+show.slug+'/index.html'), unique=new Set();
     assert.equal([...html.matchAll(/class="ex25-title-basis"/g)].length,20,show.slug+'/'+lang);
-    assert.equal([...html.matchAll(/class="ex25-original-title"/g)].length,show.slug==='eletem-kepe'?14:5,show.slug+'/'+lang);
+    assert.equal([...html.matchAll(/class="ex25-original-title"/g)].length,show.slug==='eletem-kepe'?16:7,show.slug+'/'+lang);
     const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
     for(const w of show.works) {
       const c=catalogueTitle(show.slug,w,lang),node=graph.find(x=>x['@id']?.endsWith('/#'+w.id));
@@ -89,4 +89,4 @@ for (const show of exhibitions) {
 }
 assert.deepEqual(basis,{'wix-description':32,'reviewed-variant-description':2,'visible-gallery-photo':6});
 for(const p of ['','de/','hu/']) for(const slug of ['','spontan-2026/']) assert.doesNotMatch(read(p+slug+'index.html'),/ex25-title-basis/);
-console.log('PASS 40 image-bound editorial titles × three languages, including two reviewed variants, six visually grounded titles, and 19 separately displayed titles explicitly recorded in the reviewed texts.');
+console.log('PASS 40 image-bound editorial titles × three languages, including two reviewed variants, six original visual-title records (four now superseded by verified source titles), and 23 separately displayed original titles including four safely source-verified recovered titles.');
