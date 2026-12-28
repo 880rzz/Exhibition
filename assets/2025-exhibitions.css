@@ -13,3 +13,17 @@
 .ex25-body .ex25-archive-cover{display:grid;place-items:center;background:#202321;min-height:clamp(260px,52vw,690px)}
 .ex25-body .ex25-archive-cover img{display:block;width:100%;height:auto;object-fit:contain;filter:none;transform:none}
 @media(max-width:980px){.ex25-body .ex25-archive-cover{aspect-ratio:auto;min-height:0}.ex25-body .ex25-exhibition-hero .hero-copy{min-height:auto;padding-bottom:var(--gutter)}.ex25-body .ex25-exhibition-hero .hero-copy h1{margin-top:clamp(24px,6vw,80px)}}
+/* Archive reading edition: the long author texts retain their words and source,
+   with a consistent measure, semantic chapter hierarchy and restrained rhythm. */
+.ex25-body main#content .exhibitor-content :is(.ex25-source-text,.ex25-translated-text,.ex25-editorial-excerpt){max-inline-size:62ch;overflow-wrap:break-word}
+.ex25-body main#content .exhibitor-content :is(.ex25-source-text,.ex25-translated-text,.ex25-editorial-excerpt) p{font-size:clamp(16px,1.15vw,18px);line-height:1.75;letter-spacing:0;margin:0 0 1.05em;text-align:start}
+.ex25-body main#content .exhibitor-content :is(.ex25-source-text,.ex25-translated-text,.ex25-editorial-excerpt) p:last-child{margin-block-end:0}
+.ex25-body main#content .exhibitor-content .ex25-text-subtitle{font-family:var(--sans);font-size:clamp(15px,1.15vw,18px);font-weight:650;letter-spacing:0;line-height:1.4;margin:1.7em 0 .65em;padding-top:.8em;border-top:1px solid var(--line);text-wrap:balance}
+.ex25-body main#content .exhibitor-content .ex25-text-subtitle:first-child{margin-top:.7em}
+.ex25-body main#content .exhibitor-content .ex25-inline-label{font-weight:650}
+.ex25-body main#content .exhibitor-content .ex25-safe-source-note{font-size:var(--fs-meta);line-height:1.55;color:var(--muted);max-inline-size:62ch;margin:.65rem 0 1rem}
+.ex25-body main#content .exhibitor-content :is(.ex25-source-text,.ex25-translated-text,.ex25-editorial-excerpt)+.exhibitor-work-image{margin-block-start:clamp(1.7rem,3vw,2.8rem)}
+@media(max-width:600px){.ex25-body main#content .exhibitor-content :is(.ex25-source-text,.ex25-translated-text,.ex25-editorial-excerpt) p{font-size:16px;line-height:1.7}.ex25-body main#content .exhibitor-content .ex25-text-subtitle{font-size:16px;margin-block-start:1.5em}}
+/* Explicit rem measure keeps columns usable before a font has loaded; no zero-width ch dependency. */
+.ex25-body main#content .exhibitor-content{inline-size:100%;max-inline-size:min(100%,43rem);min-inline-size:0}
+.ex25-body main#content .exhibitor-content :is(.ex25-source-text,.ex25-translated-text,.ex25-editorial-excerpt,.ex25-safe-source-note){inline-size:100%;max-inline-size:min(100%,41rem);min-inline-size:0}

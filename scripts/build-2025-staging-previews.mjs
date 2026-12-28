@@ -7,6 +7,7 @@
 import { archivedPortraitReplacement } from './exhibition-portrait-replacements.mjs';
 import { catalogueTitle } from './exhibition-catalogue-titles.mjs';
 import { exhibitionEditorialMarkup } from './exhibition-editorial.mjs';
+import { safeEditorial } from './exhibition-safe-editorial.mjs';
 import fs from 'node:fs';
 import { pressTitleFor } from './exhibition-press-language.mjs';
 import { createHash } from 'node:crypto';
@@ -41,7 +42,15 @@ const locales=['en','de','hu'];
 const esc=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const img=u=>/^https:\/\/static\.wixstatic\.com\/media\/[^\s"'<>]+$/.test(u||'')?u:'';
-const htmlText=t=>String(t||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');
+// Preserve every existing word and paragraph. Normalize Wix line separators and promote only explicit heading labels.
+const htmlText=t=>String(t||'').replace(/\r\n?|\u2028|\u2029/g,'\n').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(p=>{
+ const lines=p.split('\n').map(x=>x.trim()).filter(Boolean);
+ const markup=lines.map((line,i)=>{const explicit=/^\*\*(.+)\*\*$/.exec(line);const numbered=/^\d{1,2}\.\s+.{3,105}$/u.test(line)&&!/[.!?]$/.test(line);const heading=explicit||numbered;
+  if(heading)return '<h5 class="ex25-text-subtitle">'+esc(explicit?explicit[1]:line)+'</h5>';
+  const prefix=/^((?:Technika|Filozófia|Kompozíció|Hangulat|Technique|Philosophy|Composition|Mood|Technik|Philosophie|Komposition|Stimmung|Művészi Hitvallás|Artistic philosophy|Künstlerisches Credo):)\s*(.+)$/iu.exec(line);
+  const body=prefix?'<strong class="ex25-inline-label">'+esc(prefix[1])+'</strong> '+esc(prefix[2]):esc(line);
+  return '<p>'+body+'</p>';
+ });return markup.join('');}).join('');
 const copy={
  en:{story:'Exhibition story',artists:'Meet the artists',artworks:'Artwork',artist:'About the artist',team:'Behind the exhibition',past:'Previous exhibitions',archive:'Exhibitions',latest:'Latest exhibition',visit:'Exhibition details',rights:'Image rights and copyright',opening:'Opening',dates:'Exhibition',venue:'Venue',credit:'Curator',org:'Organisation',works:'20 works',exhibitorJump:'Jump to an artist',source:'Source: original Hungarian Wix text',original:'Original Hungarian wording',unknown:'Creator pending attribution',untitled:'Title pending verification',statement:'Twenty photographs. Personal perspectives. One shared encounter.',review:'REVIEW ONLY — no publication authorisation',skip:'Skip to content'},
  hu:{story:'A kiállítás története',artists:'Ismerd meg az alkotókat',artworks:'A műről',artist:'Az alkotóról',team:'A kiállítás mögött',past:'Korábbi kiállítások',archive:'Kiállítások',latest:'Legújabb kiállítás',visit:'Látogatási információk',rights:'Képfelhasználási és szerzői jogi feltételek',opening:'Megnyitó',dates:'A kiállítás időpontja',venue:'Helyszín',credit:'Kurátor',org:'Szervezés',works:'20 kiállított mű',exhibitorJump:'Ugrás egy kiállítóhoz',source:'Forrás: eredeti magyar Wix-szöveg',original:'Eredeti magyar szöveg',unknown:'Az alkotó azonosítása folyamatban',untitled:'A mű címe ellenőrzés alatt',statement:'Húsz fénykép. Személyes nézőpontok. Egy közös találkozás.',review:'ELŐNÉZET — PUBLIKÁCIÓRA NEM ENGEDÉLYEZETT',skip:'Ugrás a tartalomra'},
@@ -115,6 +124,11 @@ const copyNote={
  de:{original:'Ungarischen Originaltext lesen',translation:'Redaktionelle Übersetzung des eingereichten Textes von 2025',held:'Der Originaltext wird hier nicht wiedergegeben.',price:'Preise im eingereichten Text von 2025 sind historische Angaben, keine aktuellen Angebote.'},
  hu:{original:'Eredeti magyar szöveg',translation:'Szerkesztői fordítás',held:'Az eredeti szöveget itt nem közöljük.',price:'A 2025-ös szövegben szereplő árak archív adatok, nem aktuális ajánlatok.'}
 };
+function safeSourceMarkup(lang,slug,kind,id){
+ const entry=safeEditorial(slug,kind,id);if(!entry)return '';
+ const note={hu:entry.basis==='matching-artist-portfolio-summary'?'Szerkesztői összefoglaló az alkotó korábbi portfóliójának azonos felvételhez tartozó szövegéből.':'Szerkesztői összefoglaló az eredeti VIPACH kiállítási szövegből.',en:entry.basis==='matching-artist-portfolio-summary'?'Editorial summary of the artist’s former portfolio text for the same photograph.':'Editorial summary of the original VIPACH exhibition text.',de:entry.basis==='matching-artist-portfolio-summary'?'Redaktionelle Zusammenfassung des früheren Portfoliotextes zur selben Aufnahme.':'Redaktionelle Zusammenfassung des ursprünglichen VIPACH-Ausstellungstextes.'}[lang];
+ return '<p class="ex25-translation-note ex25-safe-source-note">'+esc(note)+'</p><div class="prose ex25-editorial-excerpt" lang="'+(lang==='de'?'de-AT':lang)+'" data-editorial-source="'+esc(entry.sourceRecordId||entry.sourceMediaFileId)+'" data-editorial-basis="'+esc(entry.basis)+'">'+htmlText(entry.summary[lang])+'</div>';
+}
 function sourceMarkup(raw,lang,slug,kind,id){
  const original='<div class="prose ex25-source-text" lang="hu">'+htmlText(raw)+'</div>';
  const entry=archiveTranslations[slug]?.[kind]?.[id];
@@ -124,6 +138,7 @@ function sourceMarkup(raw,lang,slug,kind,id){
  const note=(message)=>'<p class="ex25-translation-note">'+esc(message)+'</p>';
  if(entry.status==='withheld'){
    if(entry.en||entry.de)throw Error('Held text must not contain translations: '+id);
+   const recovered=safeSourceMarkup(lang,slug,kind,id);if(recovered)return recovered;
    return '<p class="ex25-editorial-withheld">'+esc(c.held)+'</p>';
  }
  if(entry.status!=='reviewed'||!entry.en?.trim()||!entry.de?.trim())throw Error('Reviewed translation pair missing: '+id);
@@ -166,7 +181,7 @@ function workMarkup(w,lang,extra,show){
    +(catalogue?.originalTitle?'<p class="ex25-original-title">'+esc(catalogue.originalTitleLabel)+': <span lang="'+esc(catalogue.originalTitleLang)+'">'+esc(catalogue.originalTitle)+'</span></p>':'')
    +(extra?'':'<h4>'+esc(profileCopy[lang].about)+'</h4>')
    +(noted?'<p class="ex25-description-provenance" data-description-basis="'+esc(noted.basis)+'">'+esc(attribution[noted.basis][lang])+'</p>':'')
-   +(source?sourceMarkup(source,lang,show,'works',w.id):'<p class="ex25-unverified">'+esc(missingDescription[lang])+'</p>')
+   +(source?sourceMarkup(source,lang,show,'works',w.id):safeSourceMarkup(lang,show,'works',w.id)||'<p class="ex25-unverified">'+esc(missingDescription[lang])+'</p>')
    +'<figure class="exhibitor-work-image"><img src="'+esc(src)+'" alt="'+cap+'" width="'+(w.sourceWidth||1600)+'" height="'+(w.sourceHeight||1600)+'" referrerpolicy="no-referrer" loading="lazy" decoding="async">'
    +'<figcaption class="artwork-copyright">'+(candidate?esc(local.imageFrom+': '+creator):'© '+esc(creator)+'. '+esc(c.review)+'.')+'</figcaption></figure>'
    +(extra?'</section>':'</div>');
